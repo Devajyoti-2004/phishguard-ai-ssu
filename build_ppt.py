@@ -775,10 +775,10 @@ def slide_13_how_to_build(prs):
             "Fuse 0.60·P_URL + 0.30·P_Text + 0.10·S_Heur into 0–100 score.",
             "Log anonymized SHA-256 hashes & allowlists to SQLite DB.",
         ]),
-        ("STEP 04", "Chrome MV3 Extension (extension/)", EMERALD, EMERALD_BG, [
-            "content.js flags HTTP / external-action password forms live.",
-            "popup.js queries FastAPI for active tab + Top-3 reasons.",
-            "Built-in JS lexical guard runs automatically if API is offline.",
+        ("STEP 04", "Chrome MV3 & Android (extension/, android_app/)", EMERALD, EMERALD_BG, [
+            "content.js flags HTTP / external password forms in Chrome.",
+            "Installable Android PWA adds Share Target & QR Scanner.",
+            "Native Kotlin app (android_app/) + offline guard fallback.",
         ]),
     ]
     coords = [(0.65, 1.38), (6.78, 1.38), (0.65, 4.16), (6.78, 4.16)]
@@ -809,33 +809,32 @@ def slide_14_how_to_run(prs):
         "# 1. Train XGBoost + NLP & run benchmarks\n"
         "cd phishguard_app\\backend\n"
         "..\\.venv\\Scripts\\python.exe train_and_eval.py\n\n"
-        "# 2. Launch FastAPI & Web Threat Dashboard\n"
-        "..\\.venv\\Scripts\\uvicorn.exe app:app --port 8000\n"
-        "# Open http://127.0.0.1:8000 (or /docs)\n\n"
-        "# 3. Run automated Pytest QA suite (7/7 PASS)\n"
+        "# 2. Launch Desktop + Android PWA on LAN\n"
+        "..\\run_lan.ps1   # 127.0.0.1:8000 + Wi-Fi IP\n\n"
+        "# 3. Run automated Pytest QA suite (8/8 PASS)\n"
         "cd ..; .\\.venv\\Scripts\\pytest.exe -v"
     )
     add_textbox(slide, 0.88, 2.00, 5.75, 4.55, cmds, font_size=10.6, color=RGBColor(186, 230, 253), margin=0, font_name=CODE_FONT)
     tag_shapes(slide, n0, "anim|1|rise")
 
-    # Right Stack: Chrome Extension Load + Live Demo Checklist
+    # Right Stack: Chrome Extension + Android PWA + Drive Archive
     n1 = len(slide.shapes)
-    add_glass_card(slide, 7.10, 1.38, 5.58, 2.65, "Load Chrome Extension (MV3)", accent=INDIGO, title_size=14, left_bar=True)
+    add_glass_card(slide, 7.10, 1.38, 5.58, 2.65, "Desktop Chrome & Android Mobile Use", accent=INDIGO, title_size=13.5, left_bar=True)
     add_bullets(slide, 7.34, 1.94, 5.15, 1.95, [
-        ("1. Open Extensions", "Navigate to chrome://extensions in Chrome/Edge."),
-        ("2. Developer Mode", "Toggle Developer mode ON in the top-right corner."),
-        ("3. Load Unpacked", "Select phishguard_app/extension/ folder."),
-        ("4. Click Icon", "Scans active tab via FastAPI (or offline guard)."),
-    ], font_size=11.4, space_after=6)
+        ("Chrome MV3", "chrome://extensions -> Developer Mode -> Load phishguard_app/extension/."),
+        ("Android PWA", "Open Wi-Fi URL in Android Chrome -> Menu -> Install App."),
+        ("Share & QR", "Share links from WhatsApp/SMS or tap Scan QR Image."),
+        ("Native Kotlin", "android_app/ supports ACTION_SEND + LocalPhishGuard.kt."),
+    ], font_size=11.0, space_after=5)
     tag_shapes(slide, n1, "anim|2|flyleft")
 
     n2 = len(slide.shapes)
-    add_glass_card(slide, 7.10, 4.22, 5.58, 2.54, "Live Viva Demo Flow (2 Minutes)", accent=EMERALD, bg=EMERALD_BG, title_size=14, left_bar=True)
+    add_glass_card(slide, 7.10, 4.22, 5.58, 2.54, "Live Demo & Project Repository", accent=EMERALD, bg=EMERALD_BG, title_size=13.5, left_bar=True)
     add_bullets(slide, 7.34, 4.78, 5.15, 1.85, [
-        ("Safe Portal", "Test seacomskillsuniversity.org -> Score <= 15 (SAFE)."),
-        ("Homoglyph", "Test xn--pypal-4ve.com -> Score >= 85 (PHISHING)."),
-        ("Allowlist", "Click Allowlist Domain -> Score drops to 5 (SAFE)."),
-    ], font_size=11.4, space_after=7)
+        ("Safe / Attack", "seacomskillsuniversity.org (4 SAFE) vs xn--pypal-4ve.com (85+)."),
+        ("Git Repo", "Local main branch (ddade50) + PhishGuard_AI_Repo.zip."),
+        ("Drive Folder", "drive.google.com/drive/folders/1Alim4TqCMI7mUH0L4XR0fcDuBHJNSDcx"),
+    ], font_size=10.8, space_after=7)
     tag_shapes(slide, n2, "anim|3|flyleft")
 
 
@@ -871,7 +870,7 @@ def slide_16_evaluation(prs):
         ("100.0%", "Hybrid Accuracy", "360-sample held-out test split", CYAN, CYAN_BG),
         ("100.0%", "Phishing Recall", "Catches stealth .com & QR lures", EMERALD, EMERALD_BG),
         ("1.79 ms", "p50 CPU Latency", "2.70 ms p95 on Python 3.14 CPU", INDIGO, INDIGO_BG),
-        ("7 / 7", "Pytest Suite", "All unit & API tests passing (4.1s)", GOLD, GOLD_BG),
+        ("8 / 8", "Pytest Suite", "Unit, API & Android PWA tests (3.2s)", GOLD, GOLD_BG),
     ]
     xs = [0.65, 3.70, 6.75, 9.80]
     n1 = len(slide.shapes)
@@ -916,10 +915,10 @@ def slide_17_testing(prs):
     tag_shapes(slide, n0, "anim|1|fade")
 
     n1 = len(slide.shapes)
-    add_glass_card(slide, 0.65, 5.74, 12.03, 1.02, "Verified QA Execution (test_phishguard.py — 7/7 Passed in 4.12 s)", accent=EMERALD, bg=EMERALD_BG, title_size=12.8, left_bar=True)
+    add_glass_card(slide, 0.65, 5.74, 12.03, 1.02, "Verified QA Execution (test_phishguard.py — 8/8 Passed in 3.17 s)", accent=EMERALD, bg=EMERALD_BG, title_size=12.8, left_bar=True)
     add_textbox(
         slide, 0.88, 6.20, 11.55, 0.48,
-        "Pytest validates the 24-feature extractor, Shannon entropy, FastAPI endpoints, SQLite allowlist overrides, and 50-call latency target.",
+        "Pytest validates the 24-feature extractor, FastAPI endpoints, SQLite allowlist, 50-call latency, and Android PWA manifest/Share Target.",
         font_size=11.6, color=WHITE, margin=0, font_name=BODY_FONT,
     )
     tag_shapes(slide, n1, "anim|2|rise")
@@ -973,8 +972,8 @@ def slide_19_conclusion(prs):
     add_glass_card(slide, 0.65, 4.10, 7.55, 2.66, "Conclusion & Key Takeaways", accent=EMERALD, bg=EMERALD_BG, title_size=14, left_bar=True)
     add_bullets(slide, 0.88, 4.66, 7.15, 1.96, [
         ("Practical Cyber Defense", "Addresses real campus & consumer threats (UPI, KYC, placement & QR scams)."),
-        ("Fast CPU Execution", "Working XGBoost + TF-IDF prototype runs in 1.79 ms p50 with 7/7 tests passing."),
-        ("Explainable & Ready to Demo", "Includes FastAPI dashboard, Chrome MV3 extension & SQLite telemetry."),
+        ("Fast CPU Execution", "Working XGBoost + TF-IDF prototype runs in 1.79 ms p50 with 8/8 tests passing."),
+        ("Cross-Platform & Ready", "Includes FastAPI dashboard, Chrome MV3, Android PWA + Kotlin app & Drive archive."),
     ], font_size=11.5, space_after=6)
 
     add_glass_card(slide, 8.45, 4.10, 4.23, 2.66, "Key References", accent=INDIGO, title_size=13.5, left_bar=True)
