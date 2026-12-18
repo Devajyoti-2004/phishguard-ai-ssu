@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>PhishGuard AI</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="header">
+    <span class="title">PhishGuard AI</span>
+    <span id="mode" class="mode">LOCAL API</span>
+  </div>
+  <div class="card">
+    <div class="score-row">
+      <div id="score" class="score">--</div>
+      <div id="verdict" class="badge">SCANNING</div>
+    </div>
+    <div id="target" class="target">Checking active tab...</div>
+    <ul id="reasons" class="reasons"></ul>
+  </div>
+  <div class="actions">
+    <button id="rescan" class="btn primary">Re-Scan Page</button>
+    <button id="allow" class="btn secondary">Report Safe</button>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

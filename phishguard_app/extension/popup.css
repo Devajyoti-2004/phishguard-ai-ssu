@@ -1,0 +1,22 @@
+body {
+  width: 330px; margin: 0; padding: 12px;
+  background: #090e1a; color: #f8fafc;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
+.header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.title { font-weight: 700; font-size: 15px; color: #38bdf8; }
+.mode { font-size: 10px; padding: 2px 8px; border-radius: 999px; background: #18253f; color: #94a3b8; }
+.card { background: #121c31; border: 1px solid #2a3d5f; border-radius: 10px; padding: 12px; }
+.score-row { display: flex; justify-content: space-between; align-items: center; }
+.score { font-size: 26px; font-weight: 700; }
+.badge { padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+.SAFE { background: #0d2b24; color: #34d399; border: 1px solid #34d399; }
+.SUSPICIOUS { background: #2d230e; color: #fbbf24; border: 1px solid #fbbf24; }
+.PHISHING { background: #331422; color: #fb7185; border: 1px solid #fb7185; }
+.target { font-size: 11px; color: #94a3b8; margin: 8px 0; word-break: break-all; }
+.reasons { margin: 6px 0 0 16px; padding: 0; font-size: 12px; color: #cbd5e1; }
+.reasons li { margin-bottom: 4px; }
+.actions { display: flex; gap: 8px; margin-top: 10px; }
+.btn { flex: 1; border: none; border-radius: 8px; padding: 8px; font-weight: 700; cursor: pointer; font-size: 12px; }
+.primary { background: #38bdf8; color: #090e1a; }
+.secondary { background: #18253f; color: #cbd5e1; border: 1px solid #2a3d5f; }

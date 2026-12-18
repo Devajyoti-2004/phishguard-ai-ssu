@@ -1,0 +1,38 @@
+{
+  "dataset_size": 1800,
+  "train_size": 1440,
+  "test_size": 360,
+  "models": {
+    "Logistic Regression": {
+      "accuracy": 96.39,
+      "precision": 93.26,
+      "recall": 100.0,
+      "f1": 96.51
+    },
+    "Random Forest": {
+      "accuracy": 94.44,
+      "precision": 93.48,
+      "recall": 95.56,
+      "f1": 94.51
+    },
+    "NLP Text-Only": {
+      "accuracy": 96.11,
+      "precision": 100.0,
+      "recall": 92.22,
+      "f1": 95.95
+    },
+    "PhishGuard Hybrid": {
+      "accuracy": 100.0,
+      "precision": 100.0,
+      "recall": 100.0,
+      "f1": 100.0
+    }
+  },
+  "latency_cpu": {
+    "extract_p50_ms": 0.09,
+    "xgb_p50_ms": 0.84,
+    "nlp_p50_ms": 0.86,
+    "total_p50_ms": 1.79,
+    "total_p95_ms": 2.7
+  }
+}
